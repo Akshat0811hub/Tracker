@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenAI & Agentic AI Learning Tracker</title>
+  <meta name="description" content="Track progress across GenAI & Agentic AI curriculum modules, 16+ skills, portfolio projects, and AI Impact Studio workshops." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">AI</div>
+        <div>
+          <h1>GenAI &amp; Agentic AI Tracker</h1>
+          <p class="subtitle">Curriculum, 16+ Skills, Portfolio Projects &amp; AI Impact Studio</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="exportBtn" class="btn btn-ghost" type="button" title="Export progress as JSON">Export</button>
+        <label class="btn btn-ghost file-btn" title="Import progress JSON">
+          Import
+          <input id="importInput" type="file" accept="application/json" hidden />
+        </label>
+        <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="Toggle color theme">Light</button>
+      </div>
+    </header>
+
+    <section class="hero-grid" aria-label="Overall progress summary">
+      <div class="card overall-card">
+        <div class="overall-left">
+          <span class="eyebrow">Overall Mastery</span>
+          <div class="overall-metric">
+            <span id="overallPercent">0%</span>
+            <span id="overallCount" class="muted">0 / 46 completed</span>
+          </div>
+          <p id="overallStatusText" class="status-hint">Click any item to mark progress, add notes, or save project links.</p>
+          <div class="progress-track lg">
+            <div id="overallBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="overall-pills">
+            <span class="pill pill-done"><i class="dot"></i><strong id="doneCount">0</strong> Completed</span>
+            <span class="pill pill-progress"><i class="dot"></i><strong id="inProgressCount">0</strong> In Progress</span>
+            <span class="pill pill-todo"><i class="dot"></i><strong id="todoCount">46</strong> Not Started</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stats-grid" id="categoryStats"></div>
+    </section>
+
+    <nav class="controls-bar" aria-label="Filter and section controls">
+      <div class="tabs" id="sectionTabs" role="tablist">
+        <button class="tab active" data-section="all" role="tab" aria-selected="true">All</button>
+        <button class="tab" data-section="modules" role="tab" aria-selected="false">Core Modules</button>
+        <button class="tab" data-section="skills" role="tab" aria-selected="false">16+ Skills</button>
+        <button class="tab" data-section="projects" role="tab" aria-selected="false">Portfolio Projects</button>
+        <button class="tab" data-section="studio" role="tab" aria-selected="false">AI Impact Studio</button>
+      </div>
+
+      <div class="filter-group">
+        <input
+          id="searchInput"
+          class="input search-input"
+          type="search"
+          placeholder="Search modules, skills, projects..."
+          aria-label="Search curriculum items"
+        />
+        <select id="statusFilter" class="input select-input" aria-label="Filter by status">
+          <option value="all">All Statuses</option>
+          <option value="todo">Not Started</option>
+          <option value="in-progress">In Progress</option>
+          <option value="done">Completed</option>
+        </select>
+      </div>
+    </nav>
+
+    <main id="contentRoot" class="sections-container"></main>
+
+    <footer class="footer">
+      <span>Progress is saved automatically in your browser. Use Export/Import to back up across devices.</span>
+      <button id="resetBtn" class="btn-link danger" type="button">Reset all progress</button>
+    </footer>
+  </div>
+
+  <!-- Note & Link Editor Modal -->
+  <dialog id="itemModal" class="modal">
+    <form method="dialog" class="modal-card" id="itemForm">
+      <div class="modal-header">
+        <div>
+          <span id="modalCategory" class="eyebrow">Module</span>
+          <h2 id="modalTitle">Item Title</h2>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field">
+          <span>Status</span>
+          <select id="modalStatus" class="input">
+            <option value="todo">Not Started</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Completed</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Project / Resource URL (optional)</span>
+          <input id="modalLink" class="input" type="url" placeholder="https://github.com/..." />
+        </label>
+
+        <label class="field">
+          <span>Study Notes / Key Takeaways</span>
+          <textarea id="modalNotes" class="input textarea" rows="4" placeholder="Write key concepts, prompts, Azure notes, or repo details..."></textarea>
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancelModalBtn" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Details</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
