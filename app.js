@@ -3,6 +3,144 @@ const THEME_KEY = "genai_agentic_tracker_theme";
 
 const SECTIONS = [
   {
+    id: "roadmap",
+    title: "Step-by-Step Study Roadmap",
+    shortTitle: "Study Roadmap",
+    description:
+      "Actionable step-by-step execution plan — kya padhna hai, kaunsi videos/courses follow karni hain, aur har step par kya banana hai.",
+    compact: false,
+    roadmap: true,
+    items: [
+      {
+        id: "road-1",
+        stepLabel: "STEP 1",
+        title: "STEP 1: PYTHON",
+        study: "variables, loops, functions, lists/dicts, files, errors, OOP, APIs, Git",
+        resources: [
+          {
+            label: "Video (Hindi) — CodeWithHarry Python Playlist",
+            url: "https://www.youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg"
+          },
+          {
+            label: "Git — YouTube: \"CodeWithHarry Git tutorial\"",
+            url: "https://www.youtube.com/results?search_query=CodeWithHarry+Git+tutorial"
+          }
+        ],
+        build: "to-do app, API se data laane wali script"
+      },
+      {
+        id: "road-2",
+        stepLabel: "STEP 2",
+        title: "STEP 2: GENAI, LLM, PROMPTING, LANGCHAIN",
+        study: "LLM kaise kaam karta hai, tokens, prompts, structured output, chains",
+        resources: [
+          {
+            label: "Course — Microsoft Generative AI for Beginners",
+            url: "https://github.com/microsoft/generative-ai-for-beginners"
+          },
+          {
+            label: "Video (Hindi) — CampusX \"Generative AI using LangChain\" playlist",
+            url: "https://www.youtube.com/results?search_query=CampusX+Generative+AI+using+LangChain+playlist"
+          }
+        ],
+        build: "chatbot"
+      },
+      {
+        id: "road-3",
+        stepLabel: "STEP 3",
+        title: "STEP 3: RAG AUR MULTIMODAL",
+        study: "chunking, embeddings, vector database, retrieval, evaluation, image/PDF input",
+        resources: [
+          {
+            label: "Video — freeCodeCamp Production RAG with LangChain & Vector DBs",
+            url: "https://www.freecodecamp.org/news/production-rag-with-langchain-vector-databases/"
+          }
+        ],
+        build: "HR Assistant, financial report RAG"
+      },
+      {
+        id: "road-4",
+        stepLabel: "STEP 4",
+        title: "STEP 4: AGENTS AUR MULTI-AGENT",
+        study: "tool calling, memory, LangGraph, human approval, multi-agent patterns",
+        resources: [
+          {
+            label: "Video (Hindi) — Agents & LangGraph Playlist",
+            url: "https://www.youtube.com/playlist?list=PLKnIA16_RmvYsvB8qkUQuJmJNuiCUJFPL"
+          },
+          {
+            label: "Course — Microsoft AI Agents for Beginners",
+            url: "https://microsoft.github.io/ai-agents-for-beginners"
+          }
+        ],
+        build: "router-retriever, banking multi-agent, stock market assistant"
+      },
+      {
+        id: "road-5",
+        stepLabel: "STEP 5",
+        title: "STEP 5: MCP",
+        study: "host, client, server, tools, resources",
+        resources: [
+          {
+            label: "Course — Hugging Face MCP Course",
+            url: "https://huggingface.co/learn/mcp-course/en/unit0/introduction"
+          },
+          {
+            label: "Video — freeCodeCamp RAG & MCP Fundamentals",
+            url: "https://www.freecodecamp.org/news/learn-rag-and-mcp-fundamentals/"
+          }
+        ],
+        build: "apna MCP server, AI workflow planner"
+      },
+      {
+        id: "road-6",
+        stepLabel: "STEP 6",
+        title: "STEP 6: DEPLOY, MONITOR, RESPONSIBLE AI",
+        study: "FastAPI, Docker, logging, evals, cost, guardrails, privacy, bias",
+        resources: [
+          {
+            label: "FastAPI Tutorial",
+            url: "https://fastapi.tiangolo.com/tutorial/"
+          },
+          {
+            label: "Docker + FastAPI Practice (HF Spaces)",
+            url: "https://huggingface.co/docs/hub/spaces-sdks-docker-first-demo"
+          },
+          {
+            label: "Docker Basics — docs.docker.com \"Get started\"",
+            url: "https://docs.docker.com/get-started/"
+          },
+          {
+            label: "Monitoring — LangSmith Docs",
+            url: "https://docs.smith.langchain.com/"
+          }
+        ],
+        build: "ek project online deploy karo"
+      },
+      {
+        id: "road-7",
+        stepLabel: "STEP 7",
+        title: "STEP 7: AZURE",
+        study: "AI-901 pehle, phir AI-103",
+        resources: [
+          {
+            label: "Microsoft Learn — Azure AI Fundamentals",
+            url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/"
+          }
+        ],
+        build: "Azure par ek chhota agent"
+      },
+      {
+        id: "road-8",
+        stepLabel: "END",
+        title: "END: PORTFOLIO",
+        study: "Har project ka GitHub README aur demo video banao",
+        resources: [],
+        build: "Baaki projects: LinkedIn content automation, Smart insurance assistant + GitHub README & demo video"
+      }
+    ]
+  },
+  {
     id: "modules",
     title: "Core Curriculum Modules",
     shortTitle: "Core Modules",
@@ -208,7 +346,7 @@ function renderSummary() {
     const secPct = secTotal ? Math.round((secDone / secTotal) * 100) : 0;
 
     return `
-      <div class="stat-tile" data-jump="${section.id}" role="button" tabindex="0">
+      <div class="stat-tile ${section.roadmap ? "span-2" : ""}" data-jump="${section.id}" role="button" tabindex="0">
         <div class="stat-tile-head">
           <span class="stat-tile-title">${escapeHtml(section.shortTitle)}</span>
           <span class="stat-tile-pct">${secPct}%</span>
@@ -235,10 +373,16 @@ function renderSections() {
       const filteredItems = section.items.filter((item) => {
         const rec = getItemRecord(item.id);
         const matchesStatus = statusFilter === "all" || rec.status === statusFilter;
-        const matchesQuery =
-          !query ||
-          item.title.toLowerCase().includes(query) ||
-          (rec.notes && rec.notes.toLowerCase().includes(query));
+        const searchableText = [
+          item.title,
+          item.study || "",
+          item.build || "",
+          ...(item.resources || []).map((r) => r.label),
+          rec.notes || ""
+        ]
+          .join(" ")
+          .toLowerCase();
+        const matchesQuery = !query || searchableText.includes(query);
         return matchesStatus && matchesQuery;
       });
 
@@ -254,27 +398,72 @@ function renderSections() {
           const idx = section.items.findIndex((x) => x.id === item.id) + 1;
           const safeUrl = sanitizeUrl(rec.link);
 
+          const roadmapHtml = section.roadmap
+            ? `
+              <div class="roadmap-details">
+                ${
+                  item.study
+                    ? `<div class="roadmap-row">
+                        <span class="roadmap-label">Padho</span>
+                        <span class="roadmap-text">${escapeHtml(item.study)}</span>
+                      </div>`
+                    : ""
+                }
+                ${
+                  item.resources && item.resources.length
+                    ? `<div class="roadmap-row">
+                        <span class="roadmap-label">Resources</span>
+                        <div class="roadmap-links">
+                          ${item.resources
+                            .map(
+                              (res) =>
+                                `<a class="resource-pill" href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(res.label)} ↗</a>`
+                            )
+                            .join("")}
+                        </div>
+                      </div>`
+                    : ""
+                }
+                ${
+                  item.build
+                    ? `<div class="roadmap-row">
+                        <span class="roadmap-label build">Banao</span>
+                        <span class="roadmap-text">${escapeHtml(item.build)}</span>
+                      </div>`
+                    : ""
+                }
+              </div>
+            `
+            : "";
+
           return `
             <article class="item-card status-${rec.status}" data-id="${item.id}">
-              <div class="item-top">
-                <button
-                  type="button"
-                  class="check-btn"
-                  data-action="toggle-done"
-                  data-id="${item.id}"
-                  aria-label="Toggle completion for ${escapeHtml(item.title)}"
-                  title="Quick toggle completed"
-                >${meta.icon}</button>
-                <div class="item-title-wrap">
-                  <div class="item-title">
-                    <span class="item-index">${String(idx).padStart(2, "0")}</span>${escapeHtml(item.title)}
+              <div>
+                <div class="item-top">
+                  <button
+                    type="button"
+                    class="check-btn"
+                    data-action="toggle-done"
+                    data-id="${item.id}"
+                    aria-label="Toggle completion for ${escapeHtml(item.title)}"
+                    title="Quick toggle completed"
+                  >${meta.icon}</button>
+                  <div class="item-title-wrap">
+                    <div class="item-title">
+                      ${
+                        section.roadmap
+                          ? escapeHtml(item.title)
+                          : `<span class="item-index">${String(idx).padStart(2, "0")}</span>${escapeHtml(item.title)}`
+                      }
+                    </div>
+                    ${
+                      rec.notes
+                        ? `<div class="item-note-preview">${escapeHtml(rec.notes)}</div>`
+                        : ""
+                    }
                   </div>
-                  ${
-                    rec.notes
-                      ? `<div class="item-note-preview">${escapeHtml(rec.notes)}</div>`
-                      : ""
-                  }
                 </div>
+                ${roadmapHtml}
               </div>
 
               <div class="item-footer">
@@ -314,7 +503,7 @@ function renderSections() {
             </div>
             <span class="section-badge">${secDone} / ${section.items.length} done</span>
           </div>
-          <div class="items-list ${section.compact ? "compact" : ""}">
+          <div class="items-list ${section.compact ? "compact" : ""} ${section.roadmap ? "roadmap-list" : ""}">
             ${cardsHtml}
           </div>
         </section>

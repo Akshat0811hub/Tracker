@@ -4,6 +4,16 @@ Interactive **GenAI & Agentic AI Learning Tracker** covering core curriculum mod
 
 ## Sections Included
 
+### Step-by-Step Study Roadmap (8 Milestones)
+- **STEP 1: PYTHON** — variables, loops, functions, lists/dicts, files, errors, OOP, APIs, Git (CodeWithHarry Hindi playlist + Git tutorial) → Build: to-do app, API script
+- **STEP 2: GENAI, LLM, PROMPTING, LANGCHAIN** — LLM basics, tokens, prompts, structured output, chains (Microsoft GenAI for Beginners + CampusX LangChain playlist) → Build: chatbot
+- **STEP 3: RAG AUR MULTIMODAL** — chunking, embeddings, vector DB, retrieval, evaluation, image/PDF input (freeCodeCamp Production RAG) → Build: HR Assistant, financial report RAG
+- **STEP 4: AGENTS AUR MULTI-AGENT** — tool calling, memory, LangGraph, human approval, multi-agent patterns (Hindi playlist + Microsoft AI Agents for Beginners) → Build: router-retriever, banking multi-agent, stock market assistant
+- **STEP 5: MCP** — host, client, server, tools, resources (Hugging Face MCP Course + freeCodeCamp RAG & MCP) → Build: custom MCP server, AI workflow planner
+- **STEP 6: DEPLOY, MONITOR, RESPONSIBLE AI** — FastAPI, Docker, logging, evals, cost, guardrails, privacy, bias (FastAPI tutorial, HF Spaces Docker demo, Docker Get Started, LangSmith docs) → Build: deploy a project online
+- **STEP 7: AZURE** — AI-901 first, then AI-103 (Microsoft Learn Azure AI Fundamentals) → Build: small agent on Azure
+- **END: PORTFOLIO** — LinkedIn content automation, Smart insurance assistant + GitHub README & demo video for every project
+
 ### Core Curriculum Modules (10)
 1. Python programming for Generative & agentic workflow
 2. Foundation of Generative & Agentic AI
@@ -34,7 +44,7 @@ Generative AI, Large Language Models (LLMs), LLM Application Development, Retrie
 Generative AI, Agentic AI, Automation, Claude, OpenClaw, AI Development, AI Deployment, Business AI Innovation, Emerging AI Trends.
 
 ## Features
-- Track status (`Not Started`, `In Progress`, `Completed`) across all 46 items
+- Track status (`Not Started`, `In Progress`, `Completed`) across all 54 items (including the 8-step Study Roadmap)
 - Overall & per-section progress bars
 - Search and filter by section or status
 - Add study notes & project/resource URLs per item
